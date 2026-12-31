@@ -1,0 +1,11 @@
+stagewise_rho cases=100 max_scaled_error=2.338291012e-16
+fallback cases=8 identical=1
+cache model_rebuilds=7 bound_ref_rebuilds=0
+dense cases=16 with_active_bounds=3 max_diff=4.491962358e-13
+rolling samples=66 interpolated=27 interior_retries=3 compared=57 max_error=5.150039006e-10
+interleaved samples=60 active=16 max_error=5.175346818e-10
+input_response models=36 columns=754 max_diff=4.440892099e-15
+expansion columns=5 max_diff=4.440892099e-16
+adaptive samples=35 high_adaptive_solved=35 rho_base_final=0.7435819756 rho_fast_final=0.7435819756 rho_high_adaptive_final=0.7 max_rho_diff=0 max_trajectory_diff=0 fast_vs_high_adaptive=0.04036537332 base_vs_high_adaptive=0.04036537332 base_fast_first_control=0
+homogeneous cases=3 passed=3
+random models=2000 solves=6000 predicted=3422 active=1260 fallback=2578 max_residual=1.789116749e-15 ref_converged=1984 ref_compared=1135 max_ref_diff=2.696616236e-09

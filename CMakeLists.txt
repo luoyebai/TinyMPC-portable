@@ -40,8 +40,34 @@ install(DIRECTORY
 
 endif(USING_CODEGEN)
 
+# The installed public headers and TinySolver layout are unchanged.
+option(TINYMPC_CLASSIC_ONLY "Keep upstream ADMM only, without predictor storage" OFF)
+option(TINYMPC_SINGLE_THREADED "Use one shared predictor instead of thread-local storage" OFF)
+option(TINYMPC_QUIET "Suppress the per-convergence console message" OFF)
+option(TINYMPC_FUSED_SWEEP "Use the fused Riccati kernels in explicit verification" ON)
+set(TINYMPC_MAX_ACTIVE 32 CACHE STRING "Maximum number of active rows in the predictor")
+if(NOT TINYMPC_MAX_ACTIVE MATCHES "^(0|[1-9][0-9]*)$")
+    message(FATAL_ERROR "TINYMPC_MAX_ACTIVE must be a nonnegative integer")
+endif()
+function(tinympc_prediction_config target visibility)
+    target_compile_definitions(${target} ${visibility} TINYMPC_MAX_ACTIVE=${TINYMPC_MAX_ACTIVE})
+    if(TINYMPC_SINGLE_THREADED)
+        target_compile_definitions(${target} ${visibility} TINYMPC_SINGLE_THREADED)
+    endif()
+    if(NOT TINYMPC_FUSED_SWEEP)
+        target_compile_definitions(${target} ${visibility} TINYMPC_ORIGINAL_SWEEP)
+    endif()
+endfunction()
+
 # Add tinympcstatic library
 add_subdirectory(src/tinympc)
+tinympc_prediction_config(tinympcstatic PRIVATE)
+if(TINYMPC_CLASSIC_ONLY)
+    target_compile_definitions(tinympcstatic PRIVATE TINYMPC_CLASSIC_ONLY)
+endif()
+if(TINYMPC_QUIET)
+    target_compile_definitions(tinympcstatic PRIVATE TINYMPC_QUIET)
+endif()
 
 # Add example executables
 add_subdirectory(examples)
@@ -52,4 +78,9 @@ if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR AND NOT CMAKE_CROSSCOMPILING)
     if(BUILD_TESTING)
         add_subdirectory(tests)
     endif()
+endif()
+
+option(TINYMPC_BUILD_PORTABLE_BENCH "Compare portable predictions against upstream sweeps" OFF)
+if(TINYMPC_BUILD_PORTABLE_BENCH)
+    add_subdirectory(benchmarks/portable)
 endif()

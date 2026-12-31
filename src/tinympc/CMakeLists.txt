@@ -19,6 +19,9 @@ if(USING_CODEGEN) # Defined in top-level CMakeLists.txt
 list( APPEND EMBEDDED_FILES
       "${CMAKE_CURRENT_SOURCE_DIR}/admm.cpp"
       "${CMAKE_CURRENT_SOURCE_DIR}/admm.hpp"
+      "${CMAKE_CURRENT_SOURCE_DIR}/portable_solver.hpp"
+      "${CMAKE_CURRENT_SOURCE_DIR}/rho_benchmark.hpp"
+      "${CMAKE_CURRENT_SOURCE_DIR}/rho_benchmark.cpp"
       "${CMAKE_CURRENT_SOURCE_DIR}/tiny_api.cpp"
       "${CMAKE_CURRENT_SOURCE_DIR}/tiny_api.hpp"
       "${CMAKE_CURRENT_SOURCE_DIR}/types.hpp"
@@ -41,3 +44,5 @@ add_custom_target( copy_codegen_tinympc_files DEPENDS ${EMBEDDED_BUILD_TINYMPC_F
 add_dependencies( copy_codegen_files copy_codegen_tinympc_files )
 
 endif(USING_CODEGEN)
+set_property(SOURCE admm.cpp APPEND PROPERTY
+    OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/portable_solver.hpp")

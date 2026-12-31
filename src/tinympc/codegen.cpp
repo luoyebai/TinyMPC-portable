@@ -1,10 +1,14 @@
 #include <stdio.h>
 #include <ctype.h>
 #include <time.h>
+#ifdef _WIN32
+#include <direct.h>
+#else
 #include <dirent.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#endif
 //#include <error.h>
 #include "error.hpp"
 
@@ -14,13 +18,6 @@
 
 // #include "types.hpp"
 #include "codegen.hpp"
-
-#ifdef __MINGW32__
-#include <direct.h>
-inline int mkdir(const char *pathname, int flags) {
-    return _mkdir(pathname);
-}
-#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -33,7 +30,11 @@ using namespace Eigen;
 
 static void create_directory(const char* dir, int verbose) {
     // Attempt to create directory
+#ifdef _WIN32
+    if (_mkdir(dir)) {
+#else
     if (mkdir(dir, S_IRWXU|S_IRWXG|S_IROTH)) {
+#endif
         if (errno == EEXIST) { // Skip if directory already exists
             if (verbose)
                 std::cout << dir << " already exists, skipping." << std::endl;

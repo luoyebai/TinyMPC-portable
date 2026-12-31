@@ -6,6 +6,10 @@
 #include "tiny_api.hpp"
 #include "tiny_api_constants.hpp"
 
+#ifndef TINYMPC_CLASSIC_ONLY
+#include "portable_solver.hpp"
+#endif
+
 #define DEBUG_MODULE "TINYALG"
 
 extern "C" {
@@ -348,6 +352,14 @@ static void rescale_duals(TinySolver *solver, tinytype scale)
 
 int solve(TinySolver *solver)
 {
+#ifndef TINYMPC_CLASSIC_ONLY
+    if (tiny_portable::try_solve(solver)) {
+#ifndef TINYMPC_QUIET
+        std::cout << "Solver converged in " << solver->work->iter << " iterations" << std::endl;
+#endif
+        return 0;
+    }
+#endif
     // Initialize variables
     solver->solution->solved = 0;
     solver->solution->iter = 0;
@@ -436,20 +448,19 @@ int solve(TinySolver *solver)
 
             // Update rho every 5 iterations
             if (i > 0 && i % 5 == 0) {
-                benchmark_rho_adaptation(
-                    &adapter,
-                    solver->work->x,
-                    solver->work->u,
-                    solver->work->vnew,
-                    solver->work->znew,
-                    solver->work->g,
-                    solver->work->y,
-                    solver->cache,
-                    solver->work,
-                    solver->work->N,
-                    &rho_result
-                );
-                
+#ifndef TINYMPC_CLASSIC_ONLY
+                if (tiny_portable::enabled) {
+                    tiny_portable::stagewise_rho(adapter, solver, rho_result);
+                } else
+#endif
+                {
+                    benchmark_rho_adaptation(
+                        &adapter, solver->work->x, solver->work->u,
+                        solver->work->vnew, solver->work->znew,
+                        solver->work->g, solver->work->y,
+                        solver->cache, solver->work, solver->work->N, &rho_result);
+                }
+
                 // Update matrices using Taylor expansion, then rescale the scaled
                 // dual variables (y = lambda / rho) so lambda is unchanged
                 tinytype old_rho = solver->cache->rho;
@@ -478,7 +489,9 @@ int solve(TinySolver *solver)
             solver->solution->x = solver->work->vnew;
             solver->solution->u = solver->work->znew;
 
+#ifndef TINYMPC_QUIET
             std::cout << "Solver converged in " << solver->work->iter << " iterations" << std::endl;
+#endif
 
             return 0;
         }
