@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" role="img" aria-labelledby="title description">
+<title id="title">TinyMPC Portable v2 · 17 configurations at 1e−3</title>
+<desc id="description">Speedup over upstream across all calls, sorted from 46.62× to 1.11×. Nine cases reach 10×. The peak heap requested by v2 during solves ranges from 0 to 62.2 KiB. Each row has its own maximum iteration count.</desc>
+<!-- Values: benchmarks/portable/results/default_1e-3.csv, fields speedup and peak_fast / 1024. -->
+<rect x="1" y="1" width="998" height="638" rx="14" fill="#ffffff" stroke="#dce6f1" stroke-width="2"/>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#132d4b" style="font-variant-numeric:tabular-nums">
+<text x="24" y="35" text-anchor="start" font-size="18" fill="#132d4b" font-weight="700">Case</text>
+<text x="212" y="35" text-anchor="end" font-size="16" fill="#506780" font-weight="600">Max iter.</text>
+<text x="244" y="35" text-anchor="start" font-size="18" fill="#1465ce" font-weight="700">Speedup vs. upstream</text>
+<text x="676" y="35" text-anchor="start" font-size="18" fill="#067e80" font-weight="700">Peak heap in v2 (KiB)</text>
+<text x="24" y="63" text-anchor="start" font-size="15" fill="#506780" font-weight="400">All calls  ·  1e−3</text>
+<line x1="20" y1="77" x2="980" y2="77" stroke="#cedaea" stroke-width="1"/>
+<line x1="229" y1="19" x2="229" y2="621" stroke="#e5ecf4" stroke-width="1"/>
+<line x1="659" y1="19" x2="659" y2="621" stroke="#e5ecf4" stroke-width="1"/>
+<text x="244" y="63" text-anchor="start" font-size="14" fill="#506780" font-weight="400">0×</text>
+<line x1="244" y1="78" x2="244" y2="621" stroke="#e5ecf4" stroke-width="1"/>
+<text x="308" y="63" text-anchor="middle" font-size="14" fill="#1465ce" font-weight="700">10×</text>
+<line x1="308" y1="78" x2="308" y2="621" stroke="#79abec" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="372" y="63" text-anchor="middle" font-size="14" fill="#506780" font-weight="400">20×</text>
+<line x1="372" y1="78" x2="372" y2="621" stroke="#e5ecf4" stroke-width="1"/>
+<text x="436" y="63" text-anchor="middle" font-size="14" fill="#506780" font-weight="400">30×</text>
+<line x1="436" y1="78" x2="436" y2="621" stroke="#e5ecf4" stroke-width="1"/>
+<text x="500" y="63" text-anchor="middle" font-size="14" fill="#506780" font-weight="400">40×</text>
+<line x1="500" y1="78" x2="500" y2="621" stroke="#e5ecf4" stroke-width="1"/>
+<text x="564" y="63" text-anchor="middle" font-size="14" fill="#506780" font-weight="400">50×</text>
+<line x1="564" y1="78" x2="564" y2="621" stroke="#e5ecf4" stroke-width="1"/>
+<text x="676" y="63" text-anchor="start" font-size="14" fill="#506780" font-weight="400">0</text>
+<line x1="676" y1="78" x2="676" y2="621" stroke="#e5ecf4" stroke-width="1"/>
+<text x="732" y="63" text-anchor="middle" font-size="14" fill="#506780" font-weight="400">16</text>
+<line x1="732" y1="78" x2="732" y2="621" stroke="#e5ecf4" stroke-width="1"/>
+<text x="788" y="63" text-anchor="middle" font-size="14" fill="#506780" font-weight="400">32</text>
+<line x1="788" y1="78" x2="788" y2="621" stroke="#e5ecf4" stroke-width="1"/>
+<text x="844" y="63" text-anchor="middle" font-size="14" fill="#506780" font-weight="400">48</text>
+<line x1="844" y1="78" x2="844" y2="621" stroke="#e5ecf4" stroke-width="1"/>
+<text x="900" y="63" text-anchor="middle" font-size="14" fill="#506780" font-weight="400">64</text>
+<line x1="900" y1="78" x2="900" y2="621" stroke="#e5ecf4" stroke-width="1"/>
+<g>
+<title>hover, cap 1000, 46.62×, 32096 bytes</title>
+<text x="24" y="99" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">hover</text>
+<text x="212" y="99" text-anchor="end" font-size="15" fill="#506780" font-weight="400">1000</text>
+<rect x="244" y="88" width="298.39" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="99" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">46.62×</text>
+<rect x="676" y="88" width="109.70" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="99" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">31.3</text>
+</g>
+<g>
+<title>linear, cap 1000, 16.85×, 11748 bytes</title>
+<text x="24" y="131" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">linear</text>
+<text x="212" y="131" text-anchor="end" font-size="15" fill="#506780" font-weight="400">1000</text>
+<rect x="244" y="120" width="107.85" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="131" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">16.85×</text>
+<rect x="676" y="120" width="40.15" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="131" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">11.5</text>
+</g>
+<g>
+<title>future_linear, cap 1000, 15.07×, 12444 bytes</title>
+<text x="24" y="163" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">future_linear</text>
+<text x="212" y="163" text-anchor="end" font-size="15" fill="#506780" font-weight="400">1000</text>
+<rect x="244" y="152" width="96.42" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="163" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">15.07×</text>
+<rect x="676" y="152" width="42.53" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="163" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">12.2</text>
+</g>
+<g>
+<title>affine20, cap 1000, 14.90×, 63688 bytes</title>
+<text x="24" y="195" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">affine20</text>
+<text x="212" y="195" text-anchor="end" font-size="15" fill="#506780" font-weight="400">1000</text>
+<rect x="244" y="184" width="95.33" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="195" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">14.90×</text>
+<rect x="676" y="184" width="217.68" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="195" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">62.2</text>
+</g>
+<g>
+<title>tv_linear, cap 1000, 14.21×, 12580 bytes</title>
+<text x="24" y="227" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">tv_linear</text>
+<text x="212" y="227" text-anchor="end" font-size="15" fill="#506780" font-weight="400">1000</text>
+<rect x="244" y="216" width="90.92" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="227" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">14.21×</text>
+<rect x="676" y="216" width="43.00" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="227" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">12.3</text>
+</g>
+<g>
+<title>affine9, cap 1000, 13.12×, 15376 bytes</title>
+<text x="24" y="259" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">affine9</text>
+<text x="212" y="259" text-anchor="end" font-size="15" fill="#506780" font-weight="400">1000</text>
+<rect x="244" y="248" width="84.00" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="259" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">13.12×</text>
+<rect x="676" y="248" width="52.55" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="259" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">15.0</text>
+</g>
+<g>
+<title>equilibrium, cap 1000, 11.61×, 0 bytes</title>
+<text x="24" y="291" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">equilibrium</text>
+<text x="212" y="291" text-anchor="end" font-size="15" fill="#506780" font-weight="400">1000</text>
+<rect x="244" y="280" width="74.28" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="291" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">11.61×</text>
+<text x="973" y="291" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">0.0</text>
+</g>
+<g>
+<title>affine5, cap 1000, 11.54×, 5800 bytes</title>
+<text x="24" y="323" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">affine5</text>
+<text x="212" y="323" text-anchor="end" font-size="15" fill="#506780" font-weight="400">1000</text>
+<rect x="244" y="312" width="73.83" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="323" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">11.54×</text>
+<rect x="676" y="312" width="19.82" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="323" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">5.7</text>
+</g>
+<g>
+<title>hover, cap 100, 11.36×, 32096 bytes</title>
+<text x="24" y="355" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">hover</text>
+<text x="212" y="355" text-anchor="end" font-size="15" fill="#506780" font-weight="400">100</text>
+<rect x="244" y="344" width="72.73" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="355" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">11.36×</text>
+<rect x="676" y="344" width="109.70" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="355" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">31.3</text>
+</g>
+<g>
+<title>integrator, cap 1000, 7.36×, 3268 bytes</title>
+<line x1="20" y1="366" x2="980" y2="366" stroke="#c9d9eb" stroke-width="1.4"/>
+<text x="24" y="387" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">integrator</text>
+<text x="212" y="387" text-anchor="end" font-size="15" fill="#506780" font-weight="400">1000</text>
+<rect x="244" y="376" width="47.10" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="387" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">7.36×</text>
+<rect x="676" y="376" width="11.17" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="387" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">3.2</text>
+</g>
+<g>
+<title>near, cap 100, 5.35×, 12112 bytes</title>
+<text x="24" y="419" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">near</text>
+<text x="212" y="419" text-anchor="end" font-size="15" fill="#506780" font-weight="400">100</text>
+<rect x="244" y="408" width="34.24" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="419" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">5.35×</text>
+<rect x="676" y="408" width="41.40" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="419" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">11.8</text>
+</g>
+<g>
+<title>cartpole, cap 100, 3.79×, 1640 bytes</title>
+<text x="24" y="451" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">cartpole</text>
+<text x="212" y="451" text-anchor="end" font-size="15" fill="#506780" font-weight="400">100</text>
+<rect x="244" y="440" width="24.28" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="451" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">3.79×</text>
+<rect x="676" y="440" width="5.61" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="451" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">1.6</text>
+</g>
+<g>
+<title>tracking, cap 100, 3.56×, 12544 bytes</title>
+<text x="24" y="483" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">tracking</text>
+<text x="212" y="483" text-anchor="end" font-size="15" fill="#506780" font-weight="400">100</text>
+<rect x="244" y="472" width="22.80" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="483" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">3.56×</text>
+<rect x="676" y="472" width="42.88" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="483" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">12.3</text>
+</g>
+<g>
+<title>saturated, cap 1000, 3.55×, 36288 bytes</title>
+<text x="24" y="515" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">saturated</text>
+<text x="212" y="515" text-anchor="end" font-size="15" fill="#506780" font-weight="400">1000</text>
+<rect x="244" y="504" width="22.71" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="515" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">3.55×</text>
+<rect x="676" y="504" width="124.03" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="515" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">35.4</text>
+</g>
+<g>
+<title>steady, cap 100, 2.27×, 12112 bytes</title>
+<text x="24" y="547" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">steady</text>
+<text x="212" y="547" text-anchor="end" font-size="15" fill="#506780" font-weight="400">100</text>
+<rect x="244" y="536" width="14.51" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="547" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">2.27×</text>
+<rect x="676" y="536" width="41.40" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="547" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">11.8</text>
+</g>
+<g>
+<title>adaptive, cap 1000, 1.34×, 944 bytes</title>
+<text x="24" y="579" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">adaptive</text>
+<text x="212" y="579" text-anchor="end" font-size="15" fill="#506780" font-weight="400">1000</text>
+<rect x="244" y="568" width="8.58" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="579" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">1.34×</text>
+<rect x="676" y="568" width="3.23" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="579" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">0.9</text>
+</g>
+<g>
+<title>rocket_soc, cap 100, 1.11×, 24756 bytes</title>
+<text x="24" y="611" text-anchor="start" font-size="16" fill="#132d4b" font-weight="600">rocket_soc</text>
+<text x="212" y="611" text-anchor="end" font-size="15" fill="#506780" font-weight="400">100</text>
+<rect x="244" y="600" width="7.13" height="12" rx="2" fill="#1465ce"/>
+<text x="637" y="611" text-anchor="end" font-size="16" fill="#1465ce" font-weight="600">1.11×</text>
+<rect x="676" y="600" width="84.62" height="12" rx="2" fill="#067e80"/>
+<text x="973" y="611" text-anchor="end" font-size="16" fill="#067e80" font-weight="600">24.2</text>
+</g>
+</g>
+</svg>
